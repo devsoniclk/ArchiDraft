@@ -19,6 +19,14 @@ View your app in AI Studio: https://ai.studio/apps/drive/1ukh3X948iwpMNyish7JCq-
    cd ArchiDraft
    npm install
    ```
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. Create a file named `.env.local` in the project folder with your Gemini API key:
+   ```bash
+   GEMINI_API_KEY=your-key-here
+   ```
+   `.env.local` is already in `.gitignore`, so it stays out of commits.
 3. Run the app:
    `npm run dev`
+
+## Before you deploy
+
+`vite.config.ts` copies `GEMINI_API_KEY` into the JavaScript bundle at build time, so anyone who opens a deployed build can read the key in their browser. That is fine on your own machine. For a public deployment, use a key with tight quota limits, or move the Gemini calls behind a small server that holds the key.
